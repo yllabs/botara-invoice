@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Callie ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-family:'DM Sans',sans-serif;
+  background:linear-gradient(135deg,#fce1f1,#e8ddff,#dce8ff,#ffe5ef);
+  background-size:300% 300%;
+  animation:bg 12s ease infinite;
+  color:#805c99;
+}
+
+@keyframes bg {
+  0%,100% {background-position:0% 50%}
+  50% {background-position:100% 50%}
+}
+
+.glow {
+  position:fixed;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  filter:blur(100px);
+  opacity:.5;
+  pointer-events:none;
+}
+.glow.one {background:#ff9bd7;top:-100px;left:-100px}
+.glow.two {background:#b69bff;bottom:-100px;right:-100px}
+
+.card {
+  position:relative;
+  z-index:2;
+  width:90%;
+  max-width:490px;
+  padding:42px 30px;
+  text-align:center;
+  border-radius:32px;
+  background:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.9);
+  backdrop-filter:blur(25px);
+  box-shadow:0 25px 80px #9d6bb52b;
+  animation:appear 1s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.label {
+  display:inline-block;
+  background:#fff0fa;
+  color:#c46ba9;
+  border:1px solid #f5d7ec;
+  padding:9px 17px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:22px;
+}
+
+.unicorn {
+  font-size:76px;
+  display:block;
+  margin-bottom:15px;
+  animation:bounce 3s ease-in-out infinite;
+  filter:drop-shadow(0 8px 10px #d69be055);
+}
+
+@keyframes bounce {
+  0%,100% {transform:translateY(0) rotate(-5deg)}
+  50% {transform:translateY(-12px) rotate(5deg)}
+}
+
+h1 {
+  font-family:'Playfair Display',serif;
+  color:#b55eaa;
+  font-size:40px;
+  margin-bottom:17px;
+}
+
+.message {
+  font-size:15px;
+  line-height:1.9;
+  color:#8e77a2;
+}
+
+.divider {
+  width:60px;
+  height:3px;
+  border-radius:10px;
+  background:linear-gradient(90deg,#ff9bcf,#b99aff);
+  margin:25px auto;
+}
+
+.question {
+  font-family:'Playfair Display',serif;
+  color:#ad62a5;
+  font-size:26px;
+  line-height:1.5;
+  margin-bottom:25px;
+}
+
+.buttons {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  min-height:60px;
+}
+
+button {
+  border:none;
+  border-radius:50px;
+  padding:16px 30px;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.25s;
+}
+
+#yes {
+  background:linear-gradient(135deg,#ff83c5,#bb83ff);
+  color:white;
+  box-shadow:0 8px 25px #d887cf55;
+}
+
+#yes:hover {
+  transform:translateY(-4px) scale(1.07);
+}
+
+#no {
+  background:white;
+  color:#a481b8;
+  border:1px solid #f0d8f4;
+}
+
+.footer {
+  margin-top:28px;
+  color:#b398c0;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+#success {display:none}
+
+#success h1 {font-size:38px}
+
+#success p {
+  color:#8e77a2;
+  line-height:1.9;
+  margin-top:15px;
+}
+
+#success .unicorn {font-size:90px}
+
+#status {
+  margin-top:12px;
+  font-size:12px;
+  color:#b55eaa;
+}
+
+.particle {
+  position:fixed;
+  bottom:-50px;
+  pointer-events:none;
+  z-index:1;
+  animation:floatUp linear infinite;
+  opacity:0;
+}
+
+@keyframes floatUp {
+  0% {transform:translateY(0) rotate(0);opacity:0}
+  15% {opacity:.8}
+  85% {opacity:.8}
+  100% {transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+@media(max-width:400px) {
+  .card {padding:32px 20px}
+  h1 {font-size:34px}
+  .question {font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="card">
+
+  <div id="main">
+
+    <div class="label">SOMETHING I WANT TO ASK YOU ♡</div>
+
+    <span class="unicorn">🦄</span>
+
+    <h1>Hey Callie ❤️</h1>
+
+    <div class="message">
+      I've known u a really long time,
+      and honestly, I've started realizing
+      just how much you mean to me.
+      <br><br>
+      I really like you, Callie.
+      And I want you.
+      <br><br>
+      I don't want to keep wondering
+      what could happen between us.
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="question">
+      Will you be my girlfriend? 💗
+    </div>
+
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">YES!! 💗</button>
+      <button id="no" onclick="moveNo()">No 🙈</button>
+    </div>
+
+    <div id="status"></div>
+  </div>
+
+  <div id="success">
+    <span class="unicorn">🦄</span>
+    <h1>YOU SAID YES!!</h1>
+    <p>
+      Callie, you have no idea how happy
+      you've just made me. ❤️
+      <br><br>
+      I can't wait to see where this goes.
+      <br><br>
+      Here's to us. 💗
+    </p>
+    <div style="font-size:30px;margin-top:22px">
+      💕 💗 💖 ✨
+    </div>
+  </div>
+
+  <div class="footer">MADE JUST FOR CALLIE ✨</div>
+
+</div>
+
+<script>
+
+// Use a secure server endpoint for the Discord notification.
+// Do not place your private webhook URL in public HTML.
+
+async function sayYes() {
+  const yes = document.getElementById("yes");
+  const status = document.getElementById("status");
+
+  yes.disabled = true;
+  yes.textContent = "Sending... 💗";
+
+  try {
+    const response = await fetch("/api/yes", {
+      method:"POST"
+    });
+
+    if (!response.ok) throw new Error("Notification failed");
+
+    document.getElementById("main").style.display = "none";
+    document.getElementById("success").style.display = "block";
+
+    celebrate();
+
+  } catch(error) {
+    status.textContent = "Something went wrong. Try again 💗";
+    yes.disabled = false;
+    yes.textContent = "YES!! 💗";
+  }
+}
+
+function moveNo() {
+  const no = document.getElementById("no");
+
+  no.style.position = "fixed";
+  no.style.left = Math.random()*70+10+"%";
+  no.style.top = Math.random()*70+10+"%";
+}
+
+function celebrate() {
+  const emojis = ["💗","💕","💖","✨","🦄","🌸","⭐"];
+
+  for(let i=0;i<65;i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.left = Math.random()*100+"vw";
+    p.style.fontSize = 15+Math.random()*22+"px";
+    p.style.animationDuration = 3+Math.random()*5+"s";
+    p.style.animationDelay = Math.random()*2+"s";
+    document.body.appendChild(p);
+  }
+}
+
+// Floating background decorations
+const decorations = ["💗","✨","⭐","💕","🌸","🦄"];
+
+for(let i=0;i<22;i++) {
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.textContent = decorations[Math.floor(Math.random()*decorations.length)];
+  p.style.left = Math.random()*100+"vw";
+  p.style.fontSize = 13+Math.random()*17+"px";
+  p.style.animationDuration = 7+Math.random()*10+"s";
+  p.style.animationDelay = Math.random()*10+"s";
+  document.body.appendChild(p);
+}
+
+</script>
+</body>
+</html>
