@@ -1,11 +1,14 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Callie 💗</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -17,6 +20,7 @@ body {
   overflow: hidden;
   color: #733b78;
 }
+
 .card {
   width: min(90%, 480px);
   padding: 42px 28px;
@@ -28,18 +32,23 @@ body {
   position: relative;
   z-index: 2;
 }
+
 .unicorn { font-size: 65px; }
+
 h1 { font-size: 32px; }
+
 p {
   font-size: 17px;
   line-height: 1.8;
 }
+
 .buttons {
   display: flex;
   justify-content: center;
   gap: 18px;
   margin-top: 30px;
 }
+
 button {
   border: none;
   padding: 15px 30px;
@@ -48,67 +57,85 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
+
 #yes {
   background: linear-gradient(135deg,#ff72b6,#c17aff);
   color: white;
 }
+
 #no {
   background: #f1e5fa;
   color: #8b5a96;
 }
+
 #success {
   display: none;
   font-size: 22px;
   font-weight: bold;
   color: #d34c9b;
 }
+
 #status {
   margin-top: 15px;
   font-size: 13px;
 }
+
 .heart {
   position: absolute;
   animation: float 6s linear infinite;
   pointer-events: none;
 }
+
 @keyframes float {
   from { transform: translateY(110vh) rotate(0); }
   to { transform: translateY(-15vh) rotate(360deg); }
 }
 </style>
 </head>
+
 <body>
+
 <div class="card">
   <div class="unicorn">🦄💗</div>
   <h1>Hey Callie...</h1>
+
   <div id="question">
     <p>
       I've known u a really long time, and honestly,
       I've started realizing just how much you mean to me.
     </p>
+
     <p>
       I really like you, Callie. And I want you.
       I don't want to keep wondering what could happen between us.
     </p>
+
     <h2>Will you be my girlfriend? 💗</h2>
+
     <div class="buttons">
       <button id="yes" onclick="sayYes()">YES 💗</button>
       <button id="no" onclick="moveNo()">NO 🙃</button>
     </div>
   </div>
+
   <div id="success">
     <div style="font-size:65px">💗🦄💗</div>
     YOU SAID YES!!
     <p>You just made me the happiest person ever. ❤️</p>
   </div>
+
   <div id="status"></div>
 </div>
+
 <script>
+
 // PASTE YOUR NEW DISCORD WEBHOOK URL BETWEEN THE QUOTES
-const WEBHOOK_URL = "https://discord.com/api/webhooks/1578965052655009812/vyfLM5NdH-FCgzvd-mxvrUSrfRJq5mNgJrt8rpkE2Sb1A4lDNpnp2Sssg3k8waCPnbdr";
+const WEBHOOK_URL = "PASTE_WEBHOOK_URL_HERE";
+
 async function sayYes() {
   document.getElementById("question").style.display = "none";
   document.getElementById("success").style.display = "block";
+
   for (let i = 0; i < 45; i++) {
     const heart = document.createElement("div");
     heart.innerHTML = ["💗","💕","💖","✨","🦄"][Math.floor(Math.random()*5)];
@@ -118,11 +145,13 @@ async function sayYes() {
     heart.style.animationDuration = (3+Math.random()*5) + "s";
     document.body.appendChild(heart);
   }
+
   if (!WEBHOOK_URL.startsWith("https://discord.com/api/webhooks/")) {
     document.getElementById("status").textContent =
       "Discord webhook has not been configured.";
     return;
   }
+
   try {
     await fetch(WEBHOOK_URL, {
       method: "POST",
@@ -140,20 +169,26 @@ async function sayYes() {
         }]
       })
     });
+
     document.getElementById("status").textContent =
       "Thank you for making my day! 💗";
+
   } catch (error) {
     document.getElementById("status").textContent =
       "Your answer was recorded on screen, but the notification could not be sent.";
     console.error(error);
   }
 }
+
 function moveNo() {
   const btn = document.getElementById("no");
   btn.style.position = "fixed";
   btn.style.left = Math.random()*70 + "vw";
   btn.style.top = Math.random()*80 + "vh";
 }
+
 </script>
+
 </body>
 </html>
+```
