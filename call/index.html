@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Callie 💗</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffd6ed, #d9c5ff, #ffc9df);
+  overflow: hidden;
+  color: #733b78;
+}
+.card {
+  width: min(90%, 480px);
+  padding: 45px 30px;
+  text-align: center;
+  background: rgba(255,255,255,.75);
+  border: 2px solid white;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px #a45c9b33;
+  position: relative;
+  z-index: 2;
+}
+.unicorn { font-size: 65px; }
+h1 {
+  font-size: 32px;
+  margin: 15px 0;
+}
+p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+button {
+  border: none;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+#yes {
+  background: linear-gradient(135deg,#ff72b6,#c17aff);
+  color: white;
+  box-shadow: 0 6px 18px #d76bb955;
+}
+#yes:hover { transform: scale(1.08); }
+#no {
+  background: #f1e5fa;
+  color: #8b5a96;
+}
+.heart {
+  position: absolute;
+  animation: float 7s linear infinite;
+  opacity: .65;
+  pointer-events: none;
+}
+@keyframes float {
+  from { transform: translateY(110vh) rotate(0); }
+  to { transform: translateY(-15vh) rotate(360deg); }
+}
+#success {
+  display: none;
+  font-size: 22px;
+  font-weight: bold;
+  color: #d34c9b;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="unicorn">🦄💗</div>
+  <h1>Hey Callie...</h1>
+  <div id="question">
+    <p>
+      I've known u a really long time, and honestly,
+      I've started realizing just how much you mean to me.
+    </p>
+    <p>
+      I really like you, Callie. And I want you.
+      I don't want to keep wondering what could happen between us.
+    </p>
+    <h2>Will you be my girlfriend? 💗</h2>
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">YES 💗</button>
+      <button id="no" onclick="moveNo()">NO 🙃</button>
+    </div>
+  </div>
+  <div id="success">
+    <div style="font-size:65px">💗🦄💗</div>
+    YOU SAID YES!!
+    <p>You just made me the happiest person ever. ❤️</p>
+  </div>
+</div>
+<script>
+function sayYes() {
+  document.getElementById("question").style.display = "none";
+  document.getElementById("success").style.display = "block";
+  for (let i = 0; i < 45; i++) {
+    const heart = document.createElement("div");
+    heart.innerHTML = ["💗","💕","💖","✨","🦄"][Math.floor(Math.random()*5)];
+    heart.className = "heart";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (18+Math.random()*25) + "px";
+    heart.style.animationDuration = (3+Math.random()*5) + "s";
+    document.body.appendChild(heart);
+  }
+  // Optional Discord notification:
+  // A secure server endpoint is required for reliable delivery.
+}
+function moveNo() {
+  const btn = document.getElementById("no");
+  btn.style.position = "fixed";
+  btn.style.left = Math.random()*70 + "vw";
+  btn.style.top = Math.random()*80 + "vh";
+}
+</script>
+</body>
+</html>
